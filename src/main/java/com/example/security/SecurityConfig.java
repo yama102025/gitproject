@@ -19,6 +19,7 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests((authorize) -> authorize
                     .requestMatchers("/css/**", "/js/**", "/images/**", "/", "/auth/**").permitAll()
+                    .requestMatchers("/comments/add/**").authenticated() //追加
                     .requestMatchers("/admin/**").hasRole("ADMIN")
                     .anyRequest().authenticated()
             )

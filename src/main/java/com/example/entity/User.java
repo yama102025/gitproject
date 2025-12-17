@@ -60,5 +60,8 @@ public class User {
     private LocalDateTime updatedAt;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<DailyReport> dailyReports;
+    //private List<DailyReport> dailyReports;
+    private List<Comment> comments;
+
+
 }

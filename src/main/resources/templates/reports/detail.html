@@ -45,6 +45,37 @@
                 <a th:href="@{/reports}" class="btn btn-secondary">戻る</a>
             </div>
         </div>
+
+        <hr>
+
+        <div class="report-comment">
+            <h3>コメント</h3>
+
+            <form th:action="@{/comments/add/{reportId}(reportId=${report.id})}" method="post">
+                <textarea name="content" rows="5"  cols="110" placeholder="コメントを入力してください" required></textarea>
+                <button type="submit" class="btn btn-primary">投稿</button>
+            </form>
+
+            <hr>
+
+            <div class="comment-list">
+                <div th:each="comment : ${comments}">
+                     <div class="comment-header">
+                         <strong th:text="${comment.user.name}">ユーザー名</strong>
+                         <span th:text="${#temporals.format(comment.createdAt, 'yyyy/MM/dd HH:mm')}"></span>
+                         <form th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+                            th:action="@{/admin/comments/delete/{id}(id=${comment.id})}" method="post" style="display:inline;">
+                              <button type="submit" class="btn btn-danger" onclick="return confirm('本当に削除しますか？')">削除</button>
+                         </form> <!-- 管理者なら削除ボタン表示 -->
+                     </div>
+                     <p th:text="${comment.content}">コメント内容</p>
+
+
+                     </div>
+                     <hr>
+            </div>
+        </div>
+
     </div>
 </body>
 </html>

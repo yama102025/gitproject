@@ -3,6 +3,7 @@ package com.example.controller;
 import java.time.LocalDateTime;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -14,10 +15,12 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.entity.DailyReport;
 import com.example.entity.User;
+import com.example.repository.CommentRepository;
 import com.example.repository.DailyReportRepository;
 import com.example.repository.UserRepository;
 
@@ -31,12 +34,22 @@ public class ReportController {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private CommentRepository commentRepository;
+
     @GetMapping
     public String list(@AuthenticationPrincipal UserDetails userDetails, Model model) {
         // すべての日報を提出日の降順で取得
         model.addAttribute("reports", reportRepository.findAllByOrderBySubmissionDateDesc());
         return "reports/list";
     }
+
+    //コメント一覧
+//    @GetMapping("/comments")
+//    public String commentList(@AuthenticationPrincipal UserDetails userDetails, Model model) {
+//        model.addAttribute("comments", commentRepository.findAllByOrderByCreatedAtDesc());
+//        return "reports/add/{reportId}";
+//    }
 
     @GetMapping("/create")
     public String showCreateForm(@ModelAttribute DailyReport report) {
@@ -69,7 +82,15 @@ public class ReportController {
 
     @GetMapping("/{id}")
     public String show(@PathVariable Long id, Model model) {
-        model.addAttribute("report", reportRepository.findById(id).get());
+        //model.addAttribute("report", reportRepository.findById(id).get());
+
+        DailyReport report = reportRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "日報が存在しません"));
+
+        model.addAttribute("report", report);
+        model.addAttribute("comments", commentRepository.findByReportOrderByCreatedAtDesc(report));
+
         return "reports/detail";
     }
 
@@ -80,6 +101,10 @@ public class ReportController {
             RedirectAttributes redirectAttributes) {
 
         DailyReport report = reportRepository.findById(id).get();
+
+//        DailyReport report = reportRepository.findById(id)
+//        .orElseThrow(() -> new ResponseStatusException(  //追加
+//                HttpStatus.NOT_FOUND, "日報が存在しません"));
 
         // 投稿者本人でない場合は日報一覧にリダイレクト
         if (!report.getUser().getEmail().equals(userDetails.getUsername())) {
@@ -105,6 +130,10 @@ public class ReportController {
 
         DailyReport existingReport = reportRepository.findById(id).get();
 
+//        DailyReport existingReport = reportRepository.findById(id)
+//                .orElseThrow(() -> new ResponseStatusException(
+//                        HttpStatus.NOT_FOUND, "日報が存在しません"));
+
         // 投稿者本人でない場合は日報一覧にリダイレクト
         if (!existingReport.getUser().getEmail().equals(userDetails.getUsername())) {
             redirectAttributes.addFlashAttribute("errorMessage", "他のユーザーの日報は編集できません。");
@@ -128,6 +157,10 @@ public class ReportController {
             RedirectAttributes redirectAttributes) {
 
         DailyReport report = reportRepository.findById(id).get();
+
+//        DailyReport report = reportRepository.findById(id)  //追加
+//                .orElseThrow(() -> new ResponseStatusException(
+//                        HttpStatus.NOT_FOUND, "日報が存在しません"));
 
         // 投稿者本人でない場合は日報一覧にリダイレクト
         if (!report.getUser().getEmail().equals(userDetails.getUsername())) {
