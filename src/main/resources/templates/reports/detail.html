@@ -7,6 +7,7 @@
 </head>
 <body>
     <div class="container">
+        <a th:href="@{/}" class="btn btn-secondary">TOPへ戻る</a>
         <h1>日報詳細</h1>
 
         <div class="report-detail">
@@ -55,24 +56,21 @@
                 <textarea name="content" rows="5"  cols="110" placeholder="コメントを入力してください" required></textarea>
                 <button type="submit" class="btn btn-primary">投稿</button>
             </form>
+            <br><br>
 
-            <hr>
 
             <div class="comment-list">
-                <div th:each="comment : ${comments}">
+                <div class="comment-lists" th:each="comment : ${comments}">
                      <div class="comment-header">
                          <strong th:text="${comment.user.name}">ユーザー名</strong>
-                         <span th:text="${#temporals.format(comment.createdAt, 'yyyy/MM/dd HH:mm')}"></span>
+                         <span th:text="${#temporals.format(comment.createdAt, 'yyyy/MM/dd HH:mm')}" class="color"></span>
                          <form th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
                             th:action="@{/admin/comments/delete/{id}(id=${comment.id})}" method="post" style="display:inline;">
                               <button type="submit" class="btn btn-danger" onclick="return confirm('本当に削除しますか？')">削除</button>
                          </form> <!-- 管理者なら削除ボタン表示 -->
                      </div>
                      <p th:text="${comment.content}">コメント内容</p>
-
-
-                     </div>
-                     <hr>
+                </div>
             </div>
         </div>
 

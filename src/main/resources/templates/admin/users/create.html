@@ -7,6 +7,7 @@
 </head>
 <body>
     <div class="container">
+        <a th:href="@{/}" class="btn btn-secondary">TOPへ戻る</a>
         <h1>ユーザー登録</h1>
 
         <form th:action="@{/admin/users/create}" th:object="${user}" method="post">

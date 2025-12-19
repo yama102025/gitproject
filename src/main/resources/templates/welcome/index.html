@@ -21,7 +21,7 @@
 
         <div sec:authorize="isAuthenticated()">
             <p>
-                ようこそ、<span th:text="${userName}"></span>さん！
+                ようこそ、<span th:text="${userName}" class="user-name"></span>  さん！
             </p>
             <div class="button-group">
                 <a th:href="@{/reports}" class="btn btn-primary">すべての日報</a>
@@ -29,7 +29,7 @@
                 <a th:href="@{/users/profile}" class="btn btn-primary">プロフィール</a>
                 <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}" class="btn btn-primary">ユーザー管理</a> <!--追加-->
                 <form th:action="@{/logout}" method="post" style="display: inline;">
-                    <button type="submit" class="btn btn-primary">ログアウト</button>
+                    <button type="submit" class="btn btn-primary" onclick="return confirm('本当にログアウトしますか？')">ログアウト</button>
                 </form>
             </div>
 

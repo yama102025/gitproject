@@ -7,6 +7,7 @@
 </head>
 <body>
     <div class="container">
+        <a th:href="@{/}" class="btn btn-secondary">TOPへ戻る</a>
         <h1>日報作成</h1>
 
         <form th:action="@{/reports/create}" th:object="${dailyReport}" method="post">

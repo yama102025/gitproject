@@ -74,6 +74,17 @@ h1 {
     background-color: #45a049;
 }
 
+/* 未いいね hover */
+button.like-btn.btn-outline-danger:hover,
+button.like-btn.btn-outline-danger:hover span {
+    color: red !important;
+}
+/* いいね済み（常に赤） */
+button.like-btn.btn-danger {
+    color: red;
+}
+
+
 /* ボタングループ */
 .button-group {
     margin: 1rem 0;
@@ -172,16 +183,37 @@ a:hover {
       align-items: center; /* 縦位置を揃える */
       gap: 10px;           /* 要素間の余白 */
 
+
+
 }
 
-.comment-list {
+.comment-lists {
+    border: 1px solid #ddd;   /* 薄い境界線 */
+        padding: 10px;
+        margin-bottom: 10px;      /* 投稿間の余白 */
+
     background-color: #f8f8f8; /* 灰色 */
-       padding: 8px 12px;         /* 内側余白 */
-       border-radius: 4px;        /* 角を少し丸く（任意） */
+                padding: 8px 12px;         /* 内側余白 */
+                border-radius: 4px;        /* 角を少し丸く（任意） */
 }
 
+.color {
+    color: #c9c9c9;
+}
 
+.report-item {
+    border: 1px solid #ddd;   /* 薄い境界線 */
+          padding: 10px;
+          margin-bottom: 10px;      /* 投稿間の余白 */
 
+      background-color: #f8f8f8; /* 灰色 */
+                  padding: 8px 12px;         /* 内側余白 */
+                  border-radius: 4px;        /* 角を少し丸く（任意） */
+}
+
+.user-name { /*TOP画面のユーザー名の太字化*/
+    font-weight: bold;
+}
 
 
 
